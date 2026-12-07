@@ -1,0 +1,188 @@
+.RunBlessings {
+    width: 100%;
+    height: 100%;
+    visibility: collapse;
+    z-index: 20;
+}
+
+.RunBlessings.Available {
+    visibility: visible;
+}
+
+.RunBlessings Button {
+    border: 1px solid #564357;
+    background-color: #2b2332;
+}
+
+.RunBlessings Button:hover:enabled, .RunBlessings Button:focus:enabled {
+    border-color: #b690a4;
+    background-color: #463348;
+}
+
+.RunBlessings Button:disabled {
+    opacity: 0.39;
+}
+
+.RunBlessings Button Label {
+    color: #f0e2e5;
+    font-weight: semi-bold;
+}
+
+#RunBlessingsOpen {
+    horizontal-align: right;
+    vertical-align: center;
+    margin-right: 32px;
+    min-width: 220px;
+    height: 45px;
+    padding: 11px 16px;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#392b40), to(#211a2a));
+    border: 1px solid #695064;
+    border-bottom: 2px solid #413145;
+    box-shadow: #0008 0px 3px 9px 0px;
+}
+
+#RunBlessingsOpen.InHeroPicker {
+    horizontal-align: left;
+    min-width: 180px;
+    height: 44px;
+    margin: 0 8px;
+    padding: 0 10px;
+}
+
+#RunBlessingsOpen:hover, #RunBlessingsOpen:focus {
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#513950), to(#302338));
+    border-color: #a88299;
+}
+
+#RunBlessingsOpen:active { background-color: #211a2a; }
+
+#RunBlessingsOpen Label {
+    align: center center;
+    color: #e6cdd9;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#RunBlessingsDrawer {
+    width: 1200px;
+    max-width: 90%;
+    height: 830px;
+    max-height: 88%;
+    align: center center;
+    visibility: collapse;
+    flow-children: down;
+    border: 1px solid #694f69;
+    border-top: 3px solid #b68b8a;
+    background-color: #1b1522fc;
+    box-shadow: #000c 0px 8px 26px 0px;
+}
+
+.RunBlessings.DrawerOpen #RunBlessingsDrawer { visibility: visible; }
+.RunBlessings.DrawerOpen #RunBlessingsOpen { visibility: collapse; }
+
+#RunBlessingsHeader {
+    width: 100%;
+    height: 89px;
+    padding: 14px 20px;
+    background-color: #2a1e32;
+}
+
+#RunBlessingsHeaderText { flow-children: down; }
+#RunBlessingsTitle { color: #fff0e8; font-size: 28px; font-weight: bold; }
+#RunBlessingsBalance { color: #e2bcaa; font-size: 19px; margin-top: 4px; }
+
+#RunBlessingsClose {
+    horizontal-align: right;
+    vertical-align: center;
+    width: 38px;
+    height: 38px;
+}
+
+#RunBlessingsClose Label { align: center center; font-size: 28px; }
+
+#RunBlessingsBody {
+    width: 100%;
+    height: fill-parent-flow(1.0);
+    flow-children: right;
+    padding: 12px 20px;
+}
+
+#RunBlessingsTracks {
+    width: fill-parent-flow(1.0);
+    height: 100%;
+    flow-children: down;
+    overflow: squish scroll;
+}
+
+.BlessingBranch {
+    width: 100%;
+    height: 44px;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    flow-children: right;
+    background-color: #251d2e;
+}
+
+.BlessingBranchTitle {
+    width: 139px;
+    vertical-align: center;
+    color: #e8dbe5;
+    font-size: 18px;
+    font-weight: semi-bold;
+}
+
+.BlessingLevels {
+    width: fill-parent-flow(1.0);
+    height: 100%;
+    flow-children: right;
+}
+
+.RunBlessings .BlessingLevel {
+    width: fill-parent-flow(1.0);
+    height: 100%;
+    margin: 0 3px;
+    border: 1px solid #544159;
+    background-color: #2d2437;
+}
+
+.RunBlessings .BlessingLevel.Purchased { background-color: #634359; }
+.RunBlessings .BlessingLevel.Current { border-color: #e2b9a2; }
+.RunBlessings .BlessingLevel.OverBudget { opacity: 0.4; }
+.RunBlessings .BlessingLevel.OverBudget:hover, .RunBlessings .BlessingLevel.OverBudget:focus { opacity: 0.76; }
+.RunBlessings .BlessingLevel.ClearBranch { background-color: #201928; margin-right: 9px; }
+.BlessingRank { horizontal-align: center; margin-top: 1px; font-size: 19px; }
+.ClearBranch .BlessingRank { align: center center; margin-top: 0; }
+.RunBlessings .BlessingNodeCost { align: center bottom; margin-bottom: 1px; color: #d6becb; font-size: 13px; }
+
+#RunBlessingsDetail {
+    width: 278px;
+    height: 100%;
+    margin-left: 16px;
+    padding: 17px 18px;
+    flow-children: down;
+    background-color: #2a1e31;
+    border-left: 2px solid #785970;
+}
+
+#RunBlessingsDetailTitle, #RunBlessingsDetailText, #RunBlessingsDetailCost {
+    width: 100%;
+    white-space: normal;
+}
+
+#RunBlessingsDetailTitle { color: #f7e7e7; font-size: 22px; font-weight: semi-bold; }
+#RunBlessingsDetailText { color: #dbc8d7; font-size: 17px; margin-top: 8px; }
+#RunBlessingsDetailCost { color: #e2bcaa; font-size: 16px; margin-top: 13px; }
+
+#RunBlessingsActions {
+    width: 100%;
+    height: 62px;
+    padding: 10px 20px;
+    border-top: 1px solid #503c51;
+}
+
+#RunBlessingsActions Button { height: 39px; min-width: 125px; padding: 0 15px; }
+#RunBlessingsActions Label { align: center center; font-size: 17px; }
+#RunBlessingsApply { horizontal-align: right; background-color: #5e4054; border-color: #aa7e92; }
+#RunBlessingsStatus { color: #e2bcaa; }

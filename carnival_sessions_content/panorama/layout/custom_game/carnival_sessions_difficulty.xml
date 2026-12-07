@@ -1,0 +1,27 @@
+<root>
+    <styles>
+        <include src="file://{resources}/styles/custom_game/carnival_sessions_difficulty.css" />
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/carnival_sessions_difficulty.js" />
+    </scripts>
+    <Panel class="CarnivalDifficulty" hittest="false" onload="InitializeSessionSetup()">
+        <Panel id="DifficultyCard" hittest="false">
+            <Label id="DifficultyTitle" text="#CarnivalSessionsDifficulty" />
+            <Panel id="DifficultyOptions" hittest="false">
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(1)"><Label text="1" /></Button>
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(2)"><Label text="2" /></Button>
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(3)"><Label text="3" /></Button>
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(4)"><Label text="4" /></Button>
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(5)"><Label text="5" /></Button>
+                <Button class="DifficultyOption" onactivate="ChooseDifficulty(6)"><Label text="6" /></Button>
+            </Panel>
+            <Label id="DifficultyOwner" text="#CarnivalSessionsDifficultyOwner" />
+            <Label id="DifficultyFallback" text="#CarnivalSessionsDifficultyFallback" />
+        </Panel>
+        <Panel id="CampLoadingCard" hittest="false">
+            <Label id="CampLoadingTitle" text="#CarnivalSessionsCampLoading" />
+            <Label id="CampLoadingTime" />
+        </Panel>
+    </Panel>
+</root>

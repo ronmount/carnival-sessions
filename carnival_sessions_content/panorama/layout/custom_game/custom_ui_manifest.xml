@@ -1,0 +1,5 @@
+<root>
+    <Panel>
+        <CustomUIElement type="GameSetup" layoutfile="file://{resources}/layout/custom_game/carnival_sessions_difficulty.xml" />
+    </Panel>
+</root>

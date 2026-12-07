@@ -1,0 +1,35 @@
+<root>
+    <styles>
+        <include src="file://{resources}/styles/custom_game/carnival_sessions_blessings.css" />
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/carnival_sessions_blessings.js" />
+    </scripts>
+    <Panel class="RunBlessings" hittest="false" onload="InitRunBlessings()">
+        <Button id="RunBlessingsOpen" onactivate="ToggleRunBlessingsFromButton()">
+            <Label text="#CarnivalSessionsRunBlessings" />
+        </Button>
+        <Panel id="RunBlessingsDrawer" hittest="true">
+            <Panel id="RunBlessingsHeader">
+                <Panel id="RunBlessingsHeaderText" hittest="false">
+                    <Label id="RunBlessingsTitle" text="#CarnivalSessionsRunBlessings" />
+                    <Label id="RunBlessingsBalance" text="#CarnivalSessionsBlessingBalance" />
+                </Panel>
+                <Button id="RunBlessingsClose" onactivate="ToggleRunBlessings(false)"><Label text="&#215;" /></Button>
+            </Panel>
+            <Panel id="RunBlessingsBody">
+                <Panel id="RunBlessingsTracks" />
+                <Panel id="RunBlessingsDetail" hittest="false">
+                    <Label id="RunBlessingsDetailTitle" text="#CarnivalSessionsBlessingRankHelp" />
+                    <Label id="RunBlessingsDetailText" />
+                    <Label id="RunBlessingsDetailCost" />
+                </Panel>
+            </Panel>
+            <Panel id="RunBlessingsActions">
+                <Button id="RunBlessingsReset" onactivate="SendRunBlessingAction('clear_run')"><Label text="#CarnivalSessionsBlessingReset" /></Button>
+                <Label id="RunBlessingsStatus" hittest="false" />
+                <Button id="RunBlessingsApply" onactivate="SendRunBlessingAction('apply')"><Label text="#CarnivalSessionsBlessingApply" /></Button>
+            </Panel>
+        </Panel>
+    </Panel>
+</root>

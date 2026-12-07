@@ -1,0 +1,23 @@
+"lang"
+{
+    "Language" "Russian"
+    "Tokens"
+    {
+        "CarnivalSessionsDifficulty" "Выберите сложность забега"
+        "CarnivalSessionsDifficultyOwner" "В совместной игре сложность выбирает хост лобби."
+        "CarnivalSessionsDifficultyFallback" "По истечении времени начнётся забег на уровне 1."
+        "CarnivalSessionsCampLoading" "Ожидаем загрузки игроков"
+        "CarnivalSessionsRunBlessings" "Бонусы забега"
+        "CarnivalSessionsBlessingBalance" "Свободно очков: {d:remaining} из {d:budget}"
+        "CarnivalSessionsBlessingReset" "Сбросить"
+        "CarnivalSessionsBlessingRankHelp" "Выберите уровень ветки"
+        "CarnivalSessionsBlessingRankZero" "Сбросить ветку"
+        "CarnivalSessionsBlessingRankBuy" "До этого уровня нужно {d:points} очк."
+        "CarnivalSessionsBlessingRankRefund" "Вернётся {d:points} очк."
+        "CarnivalSessionsBlessingRankCurrent" "Текущий уровень ветки"
+        "CarnivalSessionsBlessingMaxLifeLimit" "Этот ранг пока не повышает максимум и не добавляет жизнь. Дополнительную стартовую жизнь в пределах штатного максимума даёт 4-й ранг."
+        "CarnivalSessionsBlessingApply" "Применить"
+        "CarnivalSessionsBlessingApplied" "Раскладка применена."
+        "CarnivalSessionsBlessingUnapplied" "Есть неприменённые изменения."
+    }
+}

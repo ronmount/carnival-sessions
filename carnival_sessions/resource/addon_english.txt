@@ -1,0 +1,23 @@
+"lang"
+{
+    "Language" "English"
+    "Tokens"
+    {
+        "CarnivalSessionsDifficulty" "Choose the run difficulty"
+        "CarnivalSessionsDifficultyOwner" "In multiplayer, the lobby host picks the difficulty."
+        "CarnivalSessionsDifficultyFallback" "If nobody picks, the run starts on level 1."
+        "CarnivalSessionsCampLoading" "Waiting for players to load"
+        "CarnivalSessionsRunBlessings" "Run bonuses"
+        "CarnivalSessionsBlessingBalance" "Available points: {d:remaining} of {d:budget}"
+        "CarnivalSessionsBlessingReset" "Reset"
+        "CarnivalSessionsBlessingRankHelp" "Choose a branch level"
+        "CarnivalSessionsBlessingRankZero" "Clear this branch"
+        "CarnivalSessionsBlessingRankBuy" "Points needed to reach this level: {d:points}"
+        "CarnivalSessionsBlessingRankRefund" "Points refunded: {d:points}"
+        "CarnivalSessionsBlessingRankCurrent" "Current branch level"
+        "CarnivalSessionsBlessingMaxLifeLimit" "This rank currently grants neither a higher maximum nor another life. Rank 4 grants one starting life up to the native limit."
+        "CarnivalSessionsBlessingApply" "Apply"
+        "CarnivalSessionsBlessingApplied" "Allocation applied."
+        "CarnivalSessionsBlessingUnapplied" "Unapplied changes."
+    }
+}

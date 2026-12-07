@@ -1,0 +1,83 @@
+.CarnivalDifficulty {
+    width: 100%;
+    height: 100%;
+    visibility: collapse;
+}
+
+.CarnivalDifficulty.ChoosingDifficulty, .CarnivalDifficulty.WaitingForCamp {
+    visibility: visible;
+}
+
+#DifficultyCard, #CampLoadingCard {
+    horizontal-align: center;
+    vertical-align: center;
+    flow-children: down;
+    padding: 28px 32px;
+    background-color: #241a2b;
+    border: 1px solid #73566c;
+    box-shadow: #09070bdd 0px 3px 14px 0px;
+    visibility: collapse;
+}
+
+.ChoosingDifficulty #DifficultyCard, .WaitingForCamp #CampLoadingCard {
+    visibility: visible;
+}
+
+#DifficultyTitle {
+    color: #fff3e1;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+#DifficultyOptions {
+    flow-children: right;
+}
+
+.DifficultyOption {
+    width: 62px;
+    height: 54px;
+    margin-right: 8px;
+    border: 1px solid #a1728d;
+    background-color: #5a374f;
+}
+
+.DifficultyOption:hover, .DifficultyOption:focus {
+    background-color: #885374;
+    border: 1px solid #f1c497;
+}
+
+.DifficultyOption:active {
+    background-color: #a46187;
+}
+
+.DifficultyOption Label {
+    align: center center;
+    color: #fff3e1;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#DifficultyOwner, #DifficultyFallback {
+    color: #dfc5d5;
+    font-size: 17px;
+}
+
+#DifficultyOwner {
+    margin-top: 12px;
+}
+
+#CampLoadingTitle, #CampLoadingTime {
+    horizontal-align: center;
+    color: #fff3e1;
+    font-weight: bold;
+}
+
+#CampLoadingTitle {
+    font-size: 24px;
+}
+
+#CampLoadingTime {
+    margin-top: 8px;
+    font-size: 36px;
+}
