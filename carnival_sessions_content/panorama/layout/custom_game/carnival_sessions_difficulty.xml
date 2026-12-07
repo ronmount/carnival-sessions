@@ -20,7 +20,7 @@
             <Label id="DifficultyFallback" text="#CarnivalSessionsDifficultyFallback" />
         </Panel>
         <Panel id="CampLoadingCard" hittest="false">
-            <Label id="CampLoadingTitle" text="#CarnivalSessionsCampLoading" />
+            <Label id="CampLoadingTitle" text="#DOTA_GameState_WaitForPlayersToLoad" />
             <Label id="CampLoadingTime" />
         </Panel>
     </Panel>

@@ -6,7 +6,6 @@
         "CarnivalSessionsDifficulty" "Выберите сложность забега"
         "CarnivalSessionsDifficultyOwner" "В совместной игре сложность выбирает хост лобби."
         "CarnivalSessionsDifficultyFallback" "По истечении времени начнётся забег на уровне 1."
-        "CarnivalSessionsCampLoading" "Ожидаем загрузки игроков"
         "CarnivalSessionsRunBlessings" "Бонусы забега"
         "CarnivalSessionsBlessingBalance" "Свободно очков: {d:remaining} из {d:budget}"
         "CarnivalSessionsBlessingReset" "Сбросить"

@@ -47,12 +47,16 @@ local function getCampRoster()
     return roster
 end
 
+local function hasLoadedCamp(playerId)
+    return PlayerResource:GetConnectionState(playerId) == DOTA_CONNECTION_STATE_CONNECTED
+        and PlayerResource:GetPlayerLoadedCompletely(playerId)
+end
+
 local function isCampRosterLoaded(expectedAccounts)
     local loadedAccounts = {}
     for playerId = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
         local account = getParticipantAccount(playerId)
-        if account and PlayerResource:GetConnectionState(playerId) == DOTA_CONNECTION_STATE_CONNECTED
-            and PlayerResource:GetPlayerLoadedCompletely(playerId) then
+        if account and hasLoadedCamp(playerId) then
             loadedAccounts[account] = true
         end
     end
@@ -134,6 +138,7 @@ function Activate()
             local loadDeadline
             local restoredSetup = false
             local displayedSeconds
+            local loadingPanels = {}
             local function publishLoadTime(remaining)
                 local seconds = math.max(0, math.ceil(remaining))
                 if seconds ~= displayedSeconds then
@@ -171,6 +176,19 @@ function Activate()
                             GameRules:FinishCustomGameSetup()
                         elseif GameRules:GetStateTransitionTime() < loadDeadline - 0.25 then
                             GameRules:SetCustomGameSetupRemainingTime(remaining)
+                        end
+                        if waitingForRoster then
+                            for playerId = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+                                if PlayerResource:GetPlayer(playerId) then
+                                    if not loadingPanels[playerId] then
+                                        loadingPanels[playerId] = true
+                                        CustomUI:DynamicHud_Create(playerId, "carnival_sessions_camp_loading",
+                                            "file://{resources}/layout/custom_game/carnival_sessions_difficulty.xml", nil)
+                                    end
+                                else
+                                    loadingPanels[playerId] = nil
+                                end
+                            end
                         end
                         return 0
                     end

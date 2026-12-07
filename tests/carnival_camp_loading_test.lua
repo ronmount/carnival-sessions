@@ -33,6 +33,7 @@ local transitionTime = 0
 local enabledFullRoster = false
 local countdown
 local countdownUpdates = 0
+local panelCreations = {}
 
 local gameMode = {
     GetClassname = function() return "dota_dark_carnival_game_mode" end,
@@ -64,6 +65,10 @@ PlayerResource = {
     GetSteamAccountID = function(_, id) return players[id].account end,
     GetConnectionState = function(_, id) return players[id].connection end,
     GetPlayerLoadedCompletely = function(_, id) return players[id].loaded end,
+    GetPlayer = function(_, id)
+        local player = players[id]
+        return player and player.connection == DOTA_CONNECTION_STATE_CONNECTED and player or nil
+    end,
 }
 CustomGameEventManager = { RegisterListener = function() end }
 CustomNetTables = {
@@ -71,6 +76,13 @@ CustomNetTables = {
         assert(name == "carnival_session" and key == "camp_loading")
         countdown = value.seconds
         countdownUpdates = countdownUpdates + 1
+    end,
+}
+CustomUI = {
+    DynamicHud_Create = function(_, id, name, layout)
+        assert(name == "carnival_sessions_camp_loading")
+        assert(layout == "file://{resources}/layout/custom_game/carnival_sessions_difficulty.xml")
+        panelCreations[id] = (panelCreations[id] or 0) + 1
     end,
 }
 function LoadKeyValues() return nil end
@@ -87,6 +99,7 @@ local function activate()
     transitionTime = 0
     countdown = nil
     countdownUpdates = 0
+    panelCreations = {}
     dofile("carnival_sessions/scripts/vscripts/addon_game_mode.lua")
     Activate()
 end
@@ -114,6 +127,7 @@ gameTime = 2
 transitionTime = gameTime
 assert(tick() == 0 and finishCalls == 0 and transitionTime == 150 and countdown == 148,
     "An unrelated player must not release setup, even if the native mode requests an early transition")
+assert(panelCreations[3] == 1, "A loaded player can see the countdown")
 
 state = DOTA_GAMERULES_STATE_HERO_SELECTION
 assert(tick() == 0 and resetCalls == 1 and setupTimeout == 148,
@@ -123,6 +137,7 @@ players[8] = { account = 3100000000, connection = DOTA_CONNECTION_STATE_LOADING,
 assert(tick() == 0 and finishCalls == 0)
 players[8].connection = DOTA_CONNECTION_STATE_CONNECTED
 assert(tick() == 0 and finishCalls == 0, "Connected is not the same as fully loaded")
+assert(panelCreations[3] == 1, "A loaded player's countdown panel is only created once")
 players[8].loaded = true
 assert(tick() == 0 and finishCalls == 1 and countdown == 0,
     "Release and hide the countdown after the original teammate finishes loading")

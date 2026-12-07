@@ -6,7 +6,6 @@
         "CarnivalSessionsDifficulty" "Choose the run difficulty"
         "CarnivalSessionsDifficultyOwner" "In multiplayer, the lobby host picks the difficulty."
         "CarnivalSessionsDifficultyFallback" "If nobody picks, the run starts on level 1."
-        "CarnivalSessionsCampLoading" "Waiting for players to load"
         "CarnivalSessionsRunBlessings" "Run bonuses"
         "CarnivalSessionsBlessingBalance" "Available points: {d:remaining} of {d:budget}"
         "CarnivalSessionsBlessingReset" "Reset"
