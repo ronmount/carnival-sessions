@@ -1,0 +1,216 @@
+.CarnivalGymHud {
+    width: 100%;
+    height: 100%;
+}
+
+#GymDrawerOpen, #GymDrawer {
+    horizontal-align: right;
+    vertical-align: top;
+    margin-top: 114px;
+    margin-right: 20px;
+}
+
+#GymDrawerOpen {
+    padding: 8px 18px;
+    box-shadow: #09070bdd 0px 2px 6px 0px;
+}
+
+#GymDrawer {
+    width: 354px;
+    flow-children: down;
+    padding: 14px;
+    background-color: #241a2bf8;
+    border: 1px solid #73566c;
+    box-shadow: #09070bdd 0px 3px 14px 0px;
+    visibility: collapse;
+}
+
+.GymDrawerOpen #GymDrawerOpen {
+    visibility: collapse;
+}
+
+.GymDrawerOpen #GymDrawer {
+    visibility: visible;
+}
+
+#GymDrawerHeader, #GymQuickActions {
+    width: 100%;
+    flow-children: right;
+}
+
+#GymDrawerHeader {
+    margin-bottom: 12px;
+}
+
+#GymDrawerTitle {
+    width: fill-parent-flow(1.0);
+    vertical-align: center;
+    color: #fff3e1;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.GymControlButton {
+    min-height: 34px;
+    padding: 5px 10px;
+    border: 1px solid #a1728d;
+    background-color: #35243a;
+}
+
+.GymControlButton:hover, .GymControlButton:focus {
+    border: 1px solid #f1c497;
+    background-color: #5a374f;
+}
+
+.GymControlButton:disabled {
+    opacity: 0.53;
+}
+
+.GymControlButton Label {
+    align: center center;
+    color: #fff3e1;
+    font-size: 16px;
+}
+
+#GymDrawerClose {
+    width: 34px;
+    padding: 0;
+}
+
+#GymDrawerClose Label {
+    font-size: 23px;
+}
+
+.GymSectionHeading {
+    margin-bottom: 5px;
+    color: #dfc5d5;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#GymSouvenirSearch {
+    width: 100%;
+    height: 34px;
+    margin-bottom: 5px;
+    padding: 5px 9px;
+    color: #fff3e1;
+    font-size: 16px;
+    background-color: #19131f;
+    border: 1px solid #73566c;
+}
+
+#GymSouvenirSearch:focus {
+    border: 1px solid #f1c497;
+}
+
+#GymSouvenirResults {
+    width: 100%;
+    height: 218px;
+    margin-bottom: 8px;
+    background-color: #19131f;
+    border: 1px solid #514052;
+}
+
+#GymSouvenirList {
+    width: 100%;
+    height: 100%;
+    flow-children: down;
+    overflow: squish scroll;
+}
+
+.GymSouvenirRow {
+    width: 100%;
+    min-height: 42px;
+    flow-children: right;
+    padding: 5px 9px;
+    background-color: #281e2d;
+    border-bottom: 1px solid #514052;
+}
+
+.GymSouvenirRow:hover, .GymSouvenirRow:focus {
+    background-color: #453148;
+}
+
+.GymSouvenirRow.GymSouvenirSelected {
+    background-color: #593850;
+    border-left: 2px solid #f1c497;
+}
+
+.GymSouvenirRow.GymSouvenirFiltered {
+    visibility: collapse;
+}
+
+.GymSouvenirIcon {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    vertical-align: center;
+}
+
+.GymSouvenirRow Label {
+    width: fill-parent-flow(1.0);
+    vertical-align: center;
+    color: #fff3e1;
+    font-size: 16px;
+    text-overflow: ellipsis;
+}
+
+#GymSouvenirEmpty, #GymActionStatus {
+    color: #dfc5d5;
+    font-size: 15px;
+}
+
+#GymSouvenirEmpty {
+    align: center center;
+    visibility: collapse;
+}
+
+.GymListEmpty #GymSouvenirEmpty {
+    visibility: visible;
+}
+
+#GymGiveSouvenir, #GymRestore, #CarnivalGymRestart {
+    width: 100%;
+}
+
+.GymPrimaryButton {
+    background-color: #5a374f;
+}
+
+.GymPrimaryButton:hover, .GymPrimaryButton:focus {
+    background-color: #744967;
+}
+
+#GymQuickActions {
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+#GymQuickActions Button {
+    width: fill-parent-flow(1.0);
+    padding: 5px 3px;
+    margin-right: 4px;
+}
+
+#GymQuickActions Button:last-child {
+    margin-right: 0;
+}
+
+#GymActionStatus {
+    width: 100%;
+    min-height: 20px;
+    margin-top: 7px;
+}
+
+#GymActionStatus.GymStatusError {
+    color: #ffb49a;
+}
+
+#CarnivalGymRestart {
+    margin-top: 6px;
+    visibility: collapse;
+}
+
+.GymHost #CarnivalGymRestart {
+    visibility: visible;
+}

@@ -10,6 +10,7 @@ DOTA_GAMERULES_STATE_WAIT_FOR_PLAYERS_TO_LOAD = 1
 DOTA_GAMERULES_STATE_HERO_SELECTION = 2
 DOTA_GAMERULES_STATE_POST_GAME = 7
 DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP = 10
+package.path = "carnival_sessions/scripts/vscripts/?.lua;" .. package.path
 
 local mapName = "dota"
 local state = DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP
@@ -34,6 +35,8 @@ local enabledFullRoster = false
 local countdown
 local countdownUpdates = 0
 local panelCreations = {}
+local setupListeners = {}
+local addonSettings
 
 local gameMode = {
     GetClassname = function() return "dota_dark_carnival_game_mode" end,
@@ -51,6 +54,7 @@ GameRules = {
     SetCustomGameSetupTimeout = function(_, seconds) setupTimeout = seconds end,
     SetCustomGameSetupRemainingTime = function(_, seconds) transitionTime = gameTime + seconds end,
     EnableCustomGameSetupAutoLaunch = function(_, enable) autoLaunch = enable end,
+    PlayerHasCustomGameHostPrivileges = function(_, player) return player == players[3] end,
     FinishCustomGameSetup = function() finishCalls = finishCalls + 1 end,
     ResetToCustomGameSetup = function()
         resetCalls = resetCalls + 1
@@ -65,15 +69,25 @@ PlayerResource = {
     GetSteamAccountID = function(_, id) return players[id].account end,
     GetConnectionState = function(_, id) return players[id].connection end,
     GetPlayerLoadedCompletely = function(_, id) return players[id].loaded end,
+    GetPlayerCount = function() return 2 end,
     GetPlayer = function(_, id)
         local player = players[id]
         return player and player.connection == DOTA_CONNECTION_STATE_CONNECTED and player or nil
     end,
 }
-CustomGameEventManager = { RegisterListener = function() end }
+CustomGameEventManager = {
+    RegisterListener = function(_, name, callback)
+        setupListeners[name] = callback
+    end,
+}
 CustomNetTables = {
     SetTableValue = function(_, name, key, value)
-        assert(name == "carnival_session" and key == "camp_loading")
+        assert(name == "carnival_session")
+        if key == "setup_active" then
+            assert(value.active == (mapName == "dota" and 1 or 0))
+            return
+        end
+        assert(key == "camp_loading")
         countdown = value.seconds
         countdownUpdates = countdownUpdates + 1
     end,
@@ -85,8 +99,9 @@ CustomUI = {
         panelCreations[id] = (panelCreations[id] or 0) + 1
     end,
 }
-function LoadKeyValues() return nil end
+function LoadKeyValues() return addonSettings end
 function GetMapName() return mapName end
+function EntIndexToHScript(id) return players[id] end
 function SendToServerConsole(command) commands[#commands + 1] = command end
 
 local function activate()
@@ -167,4 +182,77 @@ activate()
 thinks.carnival_sessions_start()
 assert(#commands == 2 and not commands[2]:find("carnival_roster=", 1, true))
 
-print("Carnival camp loading tests passed")
+options.difficulty = nil
+players[7] = { account = 3100000000, connection = DOTA_CONNECTION_STATE_CONNECTED }
+activate()
+local chooseDifficulty = setupListeners.carnival_sessions_choose_difficulty
+chooseDifficulty(7, { difficulty = 9 })
+chooseDifficulty(3, { difficulty = 100 })
+chooseDifficulty(3, { difficulty = 9.5 })
+assert(#commands == 2, "Only a host can select a supported integer difficulty")
+chooseDifficulty(3, { difficulty = 9 })
+assert(#commands == 3 and commands[3]:find("difficulty=9 carnival_roster=", 1, true))
+
+options.difficulty = "99"
+activate()
+thinks.carnival_sessions_start()
+assert(#commands == 4 and commands[4]:find("difficulty=99 carnival_roster=", 1, true))
+
+options.difficulty = nil
+options.customgamemode = "3851424257"
+players[3].GetPlayerID = function() return 3 end
+activate()
+local openGym = setupListeners.carnival_sessions_setup_mode
+local startGym = setupListeners.carnival_sessions_start_gym
+transitionTime = 25
+gameTime = 8
+openGym(7, { gym = 1 })
+assert(transitionTime == 25)
+openGym(3, { gym = 1 })
+assert(transitionTime == 188)
+gameTime = 15
+openGym(3, { gym = 0 })
+assert(transitionTime == 32, "Return to the normal setup timer after leaving the gym tab")
+startGym(7, { gold = 1000, level = 3, item = "item_blink", difficulty = 9 })
+startGym(3, { gold = 1000, level = 3, item = "item_blink;quit", difficulty = 9 })
+assert(#commands == 4)
+startGym(3, { gold = 1000, level = 3, item = "item_blink", difficulty = 9 })
+assert(#commands == 5)
+assert(commands[5]:find("changelevel camp gamemode=19 nomapvalidation=true customgamemode=3851424257,dark_carnival difficulty=9", 1, true))
+assert(commands[5]:find("carnival_workshop_id=3851424257", 1, true))
+assert(commands[5]:find("carnival_practice=1 carnival_gym_gold=1000 carnival_gym_level=3 carnival_gym_item=item_blink", 1, true))
+assert(commands[5]:find("carnival_gym_host=100", 1, true))
+assert(commands[5]:find("carnival_roster=100-3100000000", 1, true))
+
+local practiceSettings, practiceGold, setsPracticeGold
+package.loaded.carnival_gym = {
+    parseSettings = require("carnival_gym").parseSettings,
+    start = function(_, settings, runBonusesEnabled)
+        practiceSettings = settings
+        setsPracticeGold = runBonusesEnabled
+    end,
+}
+package.loaded.carnival_blessing_session = {
+    start = function(_, gold) practiceGold = gold end,
+}
+mapName = "camp"
+addonSettings = { ExperimentalRunBonuses = "1" }
+options.carnival_practice = "1"
+options.carnival_gym_gold = "1200"
+options.carnival_gym_level = "8"
+options.carnival_gym_item = "item_blink"
+options.carnival_gym_host = "100"
+activate()
+assert(practiceSettings.gold == 1200 and practiceSettings.level == 8 and practiceSettings.item == "item_blink")
+assert(practiceSettings.hostAccount == 100)
+assert(setsPracticeGold and practiceGold == 1200, "Starting gold is applied once, with the run bonuses")
+practiceSettings.restart()
+assert(#commands == 6 and commands[6]:find("changelevel camp", 1, true))
+assert(commands[6]:find("difficulty=4", 1, true))
+assert(commands[6]:find("carnival_practice=1 carnival_gym_gold=1200 carnival_gym_level=8 carnival_gym_item=item_blink", 1, true))
+options.carnival_practice = nil
+practiceSettings = nil
+activate()
+assert(practiceSettings == nil and practiceGold == nil, "Normal runs do not use practice settings")
+
+print("Carnival camp loading and gym setup tests passed")

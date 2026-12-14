@@ -1,8 +1,12 @@
 # Carnival Sessions
 
-Carnival Sessions is an unofficial Arcade launcher for Dota 2's installed **Midway of Madness** mode. Host a local session to practice solo or play with friends. Choose difficulty 1–6, pick any event hero, and spend up to 80 upgrade points per run. Some upgrade effects are experimental. In particular, Resources rank 8 currently leaves the maximum number of lives unchanged.
+Carnival Sessions is an unofficial Arcade launcher for Dota 2's installed **Midway of Madness** mode. Host a local session to practice solo or play with friends. Choose Clown through Puppet King or set an Insanity level from 6 to 99. Pick any event hero and spend up to 80 upgrade points per run. Some upgrade effects are experimental. In particular, Resources rank 8 currently leaves the maximum number of lives unchanged.
 
 Open Carnival Sessions from the Dota 2 Arcade, create a lobby, and invite your friends. After the map transition, the host can enter `sv_cheats 1` in the Dota console for practice and testing builds.
+
+Choose **Practice** during setup to start at the event entrance with practice tools. The host sets the difficulty, starting gold, hero level, and an optional item for the group. **Restart practice** reloads the run with the same settings and opens hero selection again.
+
+In practice, each player can open the side panel to browse souvenir icons and tooltips, grant a souvenir, add gold or levels, or restore health, mana, and cooldowns. The host can restart practice from the same panel.
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851424257) · [Report a bug](https://github.com/ronmount/carnival-sessions/issues)
 
@@ -22,15 +26,21 @@ Open Carnival Sessions from the Dota 2 Arcade, create a lobby, and invite your f
 
 ## Выбор сложности
 
-На экране подготовки хост или единственный игрок может выбрать уровень от 1 до 6. Через 25 секунд без выбора начнётся забег на уровне 1. Аддон передаёт `difficulty` нативному режиму при переходе на `camp`.
+На экране подготовки хост или единственный игрок может выбрать сложность от «Клоуна» до «Короля кукол». Для «Безумия» укажите ступень от 6 до 99 и нажмите «Безумие». Через 25 секунд без выбора начнётся забег на уровне 1. Аддон передаёт выбранную сложность нативному режиму при переходе на `camp`. Ступень «Безумия» задаётся отдельно для каждого забега.
 
 На `camp` выбор героя ждёт загрузки игроков из лобби до 2 минут 30 секунд. На экране подготовки показано оставшееся время. Серверный тест воспроизводит ранний запуск таймера и позднюю загрузку второго игрока.
 
-В локальном тесте кнопка «5» запустила оригинальный `dota_dark_carnival_game_mode`. Движок подтвердил `difficulty option 5, rules difficulty 5` и открыл выбор героя. Отдельно проверен автоматический запуск уровня 1.
+«Выход на бис» после первой формы Кольяччи управляется нативным режимом начиная с «Арлекина». Для тренировки скрытого маршрута к Аганиму выбирайте «Безумие».
+
+## Полигон
+
+Откройте вкладку «Полигон» на экране подготовки. Хост выбирает сложность, стартовое золото, уровень героя и один предмет. У каждого игрока свой выбор героя и одинаковый стартовый набор. Тренировка начинается у входа в Балаган.
+
+После выбора героя кнопка «Полигон» в правой части экрана открывает боковую панель. Каждый игрок может найти сувенир по названию, навести курсор на иконку для просмотра эффекта и выдать сувенир себе. В панели также можно добавить золото или уровни, восстановить здоровье и ману и сбросить перезарядки. Хост может начать тренировку заново с теми же настройками и повторным выбором героев.
 
 ## Герои
 
-На штатном экране выбора доступны все 29 героев «Балагана». Аддон отключает фильтр доступности при входе в выбор героя на `camp`. Это действует в текущем забеге. В локальном тесте забег на сложности 5 начался за Invoker после обычного подтверждения выбора.
+На штатном экране выбора доступен весь список героев из установленной версии «Балагана». В сборке 27348936 в нём 31 герой, включая Bex & Bogg. Аддон отключает фильтр доступности при входе в выбор героя на `camp`. Это действует в текущем забеге.
 
 Обновление с выбором сложности и открытым пулом героев проверено в пакете, скачанном клиентом Steam.
 

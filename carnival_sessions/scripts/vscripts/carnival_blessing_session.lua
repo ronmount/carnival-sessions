@@ -129,7 +129,7 @@ local function changeAllocation(sourceIndex, event)
     publishAllocation(playerId, allocation)
 end
 
-function session.start(gameMode)
+function session.start(gameMode, practiceGold)
     players = {}
     GameRules:SetStrategyTime(90)
     publishCatalog()
@@ -163,7 +163,7 @@ function session.start(gameMode)
         return 0.2
     end, 0.2)
 
-    effects.start(gameMode, function(playerId) return getPlayerAllocation(playerId).applied end)
+    effects.start(gameMode, function(playerId) return getPlayerAllocation(playerId).applied end, practiceGold)
 end
 
 return session

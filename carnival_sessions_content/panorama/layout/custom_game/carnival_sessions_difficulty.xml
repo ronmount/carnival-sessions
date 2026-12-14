@@ -5,19 +5,68 @@
     <scripts>
         <include src="file://{resources}/scripts/custom_game/carnival_sessions_difficulty.js" />
     </scripts>
-    <Panel class="CarnivalDifficulty" hittest="false" onload="InitializeSessionSetup()">
+    <Panel class="CarnivalDifficulty" hittest="false">
         <Panel id="DifficultyCard" hittest="false">
-            <Label id="DifficultyTitle" text="#CarnivalSessionsDifficulty" />
-            <Panel id="DifficultyOptions" hittest="false">
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(1)"><Label text="1" /></Button>
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(2)"><Label text="2" /></Button>
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(3)"><Label text="3" /></Button>
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(4)"><Label text="4" /></Button>
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(5)"><Label text="5" /></Button>
-                <Button class="DifficultyOption" onactivate="ChooseDifficulty(6)"><Label text="6" /></Button>
+            <Panel id="SessionModeTabs" hittest="false">
+                <Button id="RunModeTab" class="SessionModeTab" onactivate="ShowSessionMode(false)">
+                    <Label text="#CarnivalSessionsRunMode" />
+                </Button>
+                <Button id="GymModeTab" class="SessionModeTab" onactivate="ShowSessionMode(true)">
+                    <Label text="#CarnivalSessionsGymMode" />
+                </Button>
             </Panel>
-            <Label id="DifficultyOwner" text="#CarnivalSessionsDifficultyOwner" />
-            <Label id="DifficultyFallback" text="#CarnivalSessionsDifficultyFallback" />
+            <Panel id="RunSetup" hittest="false">
+                <Label id="DifficultyTitle" text="#CarnivalSessionsDifficulty" />
+                <Panel id="DifficultyOptions" hittest="false">
+                    <Panel class="DifficultyRow" hittest="false">
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(1)"><Label text="#CarnivalSessionsDifficulty1" /></Button>
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(2)"><Label text="#CarnivalSessionsDifficulty2" /></Button>
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(3)"><Label text="#CarnivalSessionsDifficulty3" /></Button>
+                    </Panel>
+                    <Panel class="DifficultyRow" hittest="false">
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(4)"><Label text="#CarnivalSessionsDifficulty4" /></Button>
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(5)"><Label text="#CarnivalSessionsDifficulty5" /></Button>
+                        <Button class="DifficultyOption" onactivate="ChooseDifficulty(6)"><Label text="#CarnivalSessionsDifficulty6" /></Button>
+                    </Panel>
+                </Panel>
+                <Panel id="InsanityLevelRow" hittest="false">
+                    <Label text="#CarnivalSessionsInsanityLevel" />
+                    <TextEntry id="InsanityLevel" maxchars="2" ontextentrychange="ClearInsanityLevelError()" />
+                    <Label id="InsanityLevelError" text="#CarnivalSessionsInsanityLevelError" />
+                </Panel>
+                <Label id="DifficultyOwner" text="#CarnivalSessionsDifficultyOwner" />
+                <Label id="DifficultyFallback" text="#CarnivalSessionsDifficultyFallback" />
+            </Panel>
+            <Panel id="GymSetup" hittest="false">
+                <Panel class="GymFieldRow" hittest="false">
+                    <Label class="GymFieldLabel" text="#CarnivalSessionsGymItem" />
+                    <Panel class="GymChoice" hittest="false">
+                        <Button class="GymChoiceArrow" onactivate="CycleGymItem(-1)"><Label text="&#8249;" /></Button>
+                        <Label id="GymItem" class="GymChoiceValue" />
+                        <Button class="GymChoiceArrow" onactivate="CycleGymItem(1)"><Label text="&#8250;" /></Button>
+                    </Panel>
+                </Panel>
+                <Panel class="GymFieldRow" hittest="false">
+                    <Label class="GymFieldLabel" text="#CarnivalSessionsGymDifficulty" />
+                    <TextEntry id="GymDifficulty" class="GymNumber" maxchars="2" ontextentrychange="ClearGymError()" />
+                    <Label class="GymRange" text="1–99" />
+                </Panel>
+                <Panel class="GymFieldRow" hittest="false">
+                    <Label class="GymFieldLabel" text="#CarnivalSessionsGymLevel" />
+                    <TextEntry id="GymLevel" class="GymNumber" maxchars="2" ontextentrychange="ClearGymError()" />
+                    <Label class="GymRange" text="1–30" />
+                </Panel>
+                <Panel class="GymFieldRow" hittest="false">
+                    <Label class="GymFieldLabel" text="#CarnivalSessionsGymGold" />
+                    <TextEntry id="GymGold" class="GymNumber" maxchars="6" ontextentrychange="ClearGymError()" />
+                    <Label class="GymRange" text="0–100 000" />
+                </Panel>
+                <Label id="GymError" text="#CarnivalSessionsGymInvalidNumbers" />
+                <Button id="StartGym" onactivate="StartGym()"><Label text="#CarnivalSessionsGymStart" /></Button>
+                <Label class="GymHelp" text="#CarnivalSessionsGymRoute" />
+                <Label class="GymHelp" text="#CarnivalSessionsGymOwner" />
+                <Label class="GymHelp" text="#CarnivalSessionsGymTimeout" />
+            </Panel>
         </Panel>
         <Panel id="CampLoadingCard" hittest="false">
             <Label id="CampLoadingTitle" text="#DOTA_GameState_WaitForPlayersToLoad" />

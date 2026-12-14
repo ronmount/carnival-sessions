@@ -23,6 +23,159 @@
     visibility: visible;
 }
 
+#DifficultyCard {
+    width: 610px;
+}
+
+#SessionModeTabs {
+    width: 100%;
+    flow-children: right;
+    border-bottom: 1px solid #73566c;
+    margin-bottom: 18px;
+}
+
+.SessionModeTab {
+    height: 36px;
+    padding: 3px 14px;
+    margin-right: 6px;
+    border-bottom: 2px solid #00000000;
+}
+
+.SessionModeTab Label {
+    align: center center;
+    color: #dfc5d5;
+    font-size: 19px;
+}
+
+.SessionModeTab:hover, .SessionModeTab:focus {
+    background-color: #5a374f;
+}
+
+.CarnivalDifficulty:not(.GymMode) #RunModeTab, .GymMode #GymModeTab {
+    border-bottom: 2px solid #f1c497;
+}
+
+.CarnivalDifficulty:not(.GymMode) #RunModeTab Label, .GymMode #GymModeTab Label {
+    color: #fff3e1;
+    font-weight: bold;
+}
+
+#RunSetup, #GymSetup {
+    width: 100%;
+    flow-children: down;
+}
+
+#GymSetup, .GymMode #RunSetup {
+    visibility: collapse;
+}
+
+.GymMode #GymSetup {
+    visibility: visible;
+}
+
+.GymFieldRow {
+    width: 100%;
+    flow-children: right;
+    margin-bottom: 8px;
+}
+
+.GymFieldLabel, .GymRange, .GymHelp {
+    vertical-align: center;
+    color: #dfc5d5;
+    font-size: 17px;
+}
+
+.GymFieldLabel {
+    width: 162px;
+}
+
+.GymRange {
+    margin-left: 10px;
+    color: #ceb9ca;
+}
+
+.GymChoice {
+    width: fill-parent-flow(1);
+    height: 36px;
+    flow-children: right;
+    border: 1px solid #a1728d;
+    background-color: #35243a;
+}
+
+.GymChoiceArrow {
+    width: 36px;
+    height: 100%;
+    background-color: #5a374f;
+}
+
+.GymChoiceArrow:hover, .GymChoiceArrow:focus {
+    background-color: #885374;
+}
+
+.GymChoiceArrow Label {
+    align: center center;
+    color: #fff3e1;
+    font-size: 24px;
+}
+
+.GymChoiceValue {
+    width: fill-parent-flow(1);
+    vertical-align: center;
+    text-align: center;
+    color: #fff3e1;
+    font-size: 18px;
+}
+
+.GymNumber {
+    width: 102px;
+    height: 36px;
+    padding: 3px 8px;
+    border: 1px solid #a1728d;
+    background-color: #35243a;
+    color: #fff3e1;
+    font-size: 19px;
+}
+
+.GymNumber:focus {
+    border: 1px solid #f1c497;
+}
+
+#GymError {
+    color: #ffb49a;
+    font-size: 17px;
+    margin-top: 2px;
+    visibility: collapse;
+}
+
+.InvalidGymSetup #GymError {
+    visibility: visible;
+}
+
+#StartGym {
+    width: 100%;
+    height: 46px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #a1728d;
+    background-color: #5a374f;
+}
+
+#StartGym:hover, #StartGym:focus {
+    border: 1px solid #f1c497;
+    background-color: #885374;
+}
+
+#StartGym:active {
+    background-color: #a46187;
+}
+
+#StartGym Label {
+    align: center center;
+    color: #fff3e1;
+    font-size: 19px;
+    font-weight: bold;
+}
+
 #DifficultyTitle {
     color: #fff3e1;
     font-size: 30px;
@@ -31,13 +184,18 @@
 }
 
 #DifficultyOptions {
+    flow-children: down;
+}
+
+.DifficultyRow {
     flow-children: right;
 }
 
 .DifficultyOption {
-    width: 62px;
+    width: 170px;
     height: 54px;
     margin-right: 8px;
+    margin-bottom: 8px;
     border: 1px solid #a1728d;
     background-color: #5a374f;
 }
@@ -54,7 +212,7 @@
 .DifficultyOption Label {
     align: center center;
     color: #fff3e1;
-    font-size: 25px;
+    font-size: 19px;
     font-weight: bold;
 }
 
@@ -63,8 +221,43 @@
     font-size: 17px;
 }
 
+#InsanityLevelRow {
+    flow-children: right;
+    margin-bottom: 8px;
+}
+
+#InsanityLevelRow Label {
+    vertical-align: center;
+    color: #dfc5d5;
+    font-size: 17px;
+}
+
+#InsanityLevel {
+    width: 52px;
+    height: 34px;
+    margin: 0 10px;
+    padding: 3px 8px;
+    border: 1px solid #a1728d;
+    background-color: #35243a;
+    color: #fff3e1;
+    font-size: 19px;
+}
+
+#InsanityLevel:focus {
+    border: 1px solid #f1c497;
+}
+
+#InsanityLevelRow #InsanityLevelError {
+    color: #ffb49a;
+    visibility: collapse;
+}
+
+#InsanityLevelRow.InvalidInsanityLevel #InsanityLevelError {
+    visibility: visible;
+}
+
 #DifficultyOwner {
-    margin-top: 12px;
+    margin-top: 4px;
 }
 
 #CampLoadingTitle, #CampLoadingTime {

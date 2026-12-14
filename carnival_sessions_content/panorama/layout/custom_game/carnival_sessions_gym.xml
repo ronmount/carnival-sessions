@@ -1,0 +1,44 @@
+<root>
+    <styles>
+        <include src="file://{resources}/styles/custom_game/carnival_sessions_gym.css" />
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/carnival_sessions_gym.js" />
+    </scripts>
+    <Panel class="CarnivalGymHud" hittest="false">
+        <Button id="GymDrawerOpen" class="GymControlButton" onactivate="SetGymDrawerOpen(true)">
+            <Label text="#CarnivalSessionsGymMode" />
+        </Button>
+        <Panel id="GymDrawer">
+            <Panel id="GymDrawerHeader">
+                <Label id="GymDrawerTitle" text="#CarnivalSessionsGymMode" />
+                <Button id="GymDrawerClose" class="GymControlButton" onactivate="SetGymDrawerOpen(false)"
+                        onmouseover="DOTAShowTextTooltip('#CarnivalSessionsGymClose')" onmouseout="DOTAHideTextTooltip()">
+                    <Label text="&#215;" />
+                </Button>
+            </Panel>
+            <Label class="GymSectionHeading" text="#CarnivalSessionsGymSouvenirs" />
+            <TextEntry id="GymSouvenirSearch" placeholder="#CarnivalSessionsGymSouvenirSearch" ontextentrychange="FilterGymSouvenirs()" />
+            <Panel id="GymSouvenirResults">
+                <Panel id="GymSouvenirList" />
+                <Label id="GymSouvenirEmpty" text="#CarnivalSessionsGymSouvenirLoading" />
+            </Panel>
+            <Button id="GymGiveSouvenir" class="GymControlButton GymPrimaryButton" enabled="false" onactivate="GiveGymSouvenir()">
+                <Label text="#CarnivalSessionsGymGiveSouvenir" />
+            </Button>
+            <Panel id="GymQuickActions">
+                <Button class="GymControlButton" onactivate="SendGymAction('gold', 1000)"><Label text="#CarnivalSessionsGymAddGold" /></Button>
+                <Button class="GymControlButton" onactivate="SendGymAction('levels', 1)"><Label text="#CarnivalSessionsGymAddLevel" /></Button>
+                <Button class="GymControlButton" onactivate="SendGymAction('levels', 5)"><Label text="#CarnivalSessionsGymAddFiveLevels" /></Button>
+            </Panel>
+            <Button id="GymRestore" class="GymControlButton" onactivate="SendGymAction('restore')"
+                    onmouseover="DOTAShowTextTooltip('#CarnivalSessionsGymRestoreHint')" onmouseout="DOTAHideTextTooltip()">
+                <Label text="#CarnivalSessionsGymRestore" />
+            </Button>
+            <Label id="GymActionStatus" />
+            <Button id="CarnivalGymRestart" class="GymControlButton" onactivate="GameEvents.SendCustomGameEventToServer('carnival_sessions_gym_reset', {});">
+                <Label text="#CarnivalSessionsGymRestart" />
+            </Button>
+        </Panel>
+    </Panel>
+</root>

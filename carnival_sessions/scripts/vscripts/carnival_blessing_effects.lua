@@ -9,7 +9,7 @@ local function hasKnownOwner(modifier, hero)
     return modifier:GetAbility() == nil and (caster == nil or caster == hero)
 end
 
-function effects.start(gameMode, getSelection)
+function effects.start(gameMode, getSelection, practiceGold)
     local started = {}
     local augmentPool = startingAugment.loadPool()
     ListenToGameEvent("npc_spawned", function(event)
@@ -59,7 +59,7 @@ function effects.start(gameMode, getSelection)
                 end
             end
             -- The native mode snapshots starting gold before add-on modifiers can affect it.
-            local startingGold = selection.totals[startingGoldId] or 0
+            local startingGold = (selection.totals[startingGoldId] or 0) + (practiceGold or 0)
             if beforeGold ~= startingGold then
                 PlayerResource:SetGold(playerId, 0, false)
                 PlayerResource:SetGold(playerId, startingGold, true)
